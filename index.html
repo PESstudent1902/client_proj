@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CherryPick India — Luxury Furniture Store in Bangalore</title>
+  <meta name="description" content="Best Furniture Stores in Bangalore. Explore Modern & Luxury Furniture: Living Room, Dining Room & Home Theater Furniture at CherryPick India. Upto 50% Off." />
+  <link rel="icon" href="https://www.cherrypickindia.in/wp-content/uploads/2020/08/favicon.jpg" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =========================================
+       CSS CUSTOM PROPERTIES
+    ========================================= */
+    :root {
+      --red:    #C41E2A;
+      --red-dk: #9B1520;
+      --cream:  #F7F3EE;
+      --warm:   #EDE5D8;
+      --dark:   #1C1917;
+      --mid:    #3D3530;
+      --muted:  #7A706A;
+      --gold:   #B8943F;
+      --white:  #FFFFFF;
+      --shadow-sm: 0 2px 12px rgba(28,25,23,.08);
+      --shadow-md: 0 8px 32px rgba(28,25,23,.14);
+      --shadow-lg: 0 20px 60px rgba(28,25,23,.18);
+      --radius: 4px;
+      --radius-lg: 12px;
+      --nav-h: 72px;
+      --topbar-h: 42px;
+      --transition: all .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* =========================================
+       RESET & BASE
+    ========================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* =========================================
+       TYPOGRAPHY
+    ========================================= */
+    h1, h2, h3, h4, h5 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.01em; }
+    h3 { font-size: clamp(1.3rem, 2.5vw, 1.9rem); }
+    h4 { font-size: 1.1rem; font-family: 'Jost', sans-serif; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    p  { line-height: 1.75; color: var(--mid); font-size: .95rem; }
+
+    /* =========================================
+       TOP BAR
+    ========================================= */
+    .topbar {
+      background: var(--dark);
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .topbar-inner {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 1rem;
+    }
+    .topbar-left { color: #ccc; font-size: .78rem; font-weight: 400; letter-spacing: .05em; }
+    .topbar-center {
+      text-align: center;
+      color: var(--gold);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      animation: pulse-gold 2.5s ease-in-out infinite;
+    }
+    .topbar-center a { color: var(--gold); }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1.2rem;
+      font-size: .78rem;
+      color: #ccc;
+    }
+    .topbar-right a { color: #ccc; display: flex; align-items: center; gap: .4rem; transition: color .2s; }
+    .topbar-right a:hover { color: var(--white); }
+    @keyframes pulse-gold { 0%,100%{opacity:1} 50%{opacity:.7} }
+
+    /* =========================================
+       HEADER / NAV
+    ========================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(28,25,23,.08);
+      height: var(--nav-h);
+      transition: var(--transition);
+    }
+    .site-header.scrolled {
+      box-shadow: var(--shadow-md);
+      height: 60px;
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      padding: 0 2rem;
+      gap: 2rem;
+    }
+    /* Logo */
+    .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
+    .nav-logo img { width: auto; height: 44px; object-fit: contain; }
+
+    /* Desktop Nav */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      justify-content: center;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .5rem .9rem;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      border-radius: var(--radius);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--red); }
+    .nav-link .arrow { font-size: .6rem; transition: transform .25s; }
+    .nav-item:hover .arrow { transform: rotate(180deg); }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      min-width: 220px;
+      background: var(--white);
+      border: 1px solid rgba(28,25,23,.08);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      overflow: hidden;
+    }
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      padding: .75rem 1.3rem;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--mid);
+      transition: background .15s, color .15s;
+      border-bottom: 1px solid rgba(28,25,23,.04);
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background: var(--cream); color: var(--red); }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--dark);
+      font-size: 1rem;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-btn:hover { background: var(--cream); color: var(--red); }
+
+    /* My List badge */
+    .list-btn { position: relative; }
+    .list-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      color: var(--white);
+      font-size: .62rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity .2s, transform .2s;
+    }
+    .list-badge.visible { opacity: 1; transform: scale(1); }
+
+    /* Search bar */
+    .search-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 2000;
+      background: var(--white);
+      padding: 1.2rem 2rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transform: translateY(-110%);
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .search-bar.open { transform: translateY(0); }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      border-bottom: 2px solid var(--dark);
+      padding: .6rem 0;
+      font-family: 'Jost', sans-serif;
+      font-size: 1.1rem;
+      outline: none;
+      background: transparent;
+      color: var(--dark);
+    }
+    .search-bar input::placeholder { color: var(--muted); }
+    .search-close { font-size: 1.3rem; color: var(--muted); transition: color .2s; }
+    .search-close:hover { color: var(--red); }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 85vw);
+      background: var(--white);
+      z-index: 1500;
+      transform: translateX(105%);
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 5rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28,25,23,.5);
+      z-index: 1400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .mobile-overlay.open { opacity: 1; pointer-events: all; }
+    .mobile-menu-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      font-size: 1.5rem;
+      color: var(--muted);
+    }
+    .mob-nav-item { border-bottom: 1px solid rgba(28,25,23,.07); }
+    .mob-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .9rem 0;
+      font-weight: 600;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+    .mob-submenu { display: none; padding-left: 1rem; padding-bottom: .5rem; }
+    .mob-submenu.open { display: block; }
+    .mob-submenu a {
+      display: block;
+      padding: .5rem 0;
+      font-size: .85rem;
+      color: var(--mid);
+      border-bottom: 1px solid rgba(28,25,23,.04);
+    }
+    .mob-submenu a:hover { color: var(--red); }
+
+    /* =========================================
+       HERO SLIDER
+    ========================================= */
+    .hero {
+      position: relative;
+      height: calc(100vh - var(--topbar-h));
+      min-height: 500px;
+      max-height: 900px;
+      overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: hero-zoom 8s ease-out forwards;
+    }
+    .hero-slide.active img { animation: hero-zoom 8s ease-out forwards; }
+    @keyframes hero-zoom { from{transform:scale(1.04)} to{transform:scale(1)} }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(28,25,23,.75) 0%,
+        rgba(28,25,23,.35) 55%,
+        rgba(28,25,23,.1) 100%
+      );
+    }
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 max(2rem, 8vw);
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .hero-eyebrow span { width: 32px; height: 1px; background: var(--gold); }
+    .hero-title {
+      color: var(--white);
+      margin-bottom: 1.4rem;
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .hero-subtitle {
+      color: rgba(255,255,255,.8);
+      font-size: 1rem;
+      font-weight: 400;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .hero-slide.active .hero-eyebrow  { animation: fadeUp .7s .4s forwards; }
+    .hero-slide.active .hero-title    { animation: fadeUp .7s .6s forwards; }
+    .hero-slide.active .hero-subtitle { animation: fadeUp .7s .8s forwards; }
+    .hero-slide.active .hero-ctas     { animation: fadeUp .7s 1s  forwards; }
+    @keyframes fadeUp { to{opacity:1; transform:translateY(0)} }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .9rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border: 2px solid var(--red);
+    }
+    .btn-primary:hover { background: var(--red-dk); border-color: var(--red-dk); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(196,30,42,.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+    .btn-dark {
+      background: var(--dark);
+      color: var(--white);
+      border: 2px solid var(--dark);
+    }
+    .btn-dark:hover { background: var(--mid); border-color: var(--mid); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+    }
+    .btn-ghost:hover { background: var(--dark); color: var(--white); }
+    .btn-sm { padding: .6rem 1.3rem; font-size: .76rem; }
+
+    /* Slider controls */
+    .hero-dots {
+      position: absolute;
+      bottom: 2rem;
+      left: max(2rem, 8vw);
+      display: flex;
+      gap: .6rem;
+    }
+    .hero-dot {
+      width: 28px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255,255,255,.35);
+      transition: all .4s;
+      cursor: pointer;
+    }
+    .hero-dot.active { background: var(--white); width: 48px; }
+    .hero-arrows {
+      position: absolute;
+      bottom: 1.8rem;
+      right: 2rem;
+      display: flex;
+      gap: .6rem;
+    }
+    .hero-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .hero-arrow:hover { background: var(--red); border-color: var(--red); }
+
+    /* =========================================
+       TRUST BAR
+    ========================================= */
+    .trust-bar {
+      background: var(--dark);
+      padding: 1.2rem 2rem;
+    }
+    .trust-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      color: var(--white);
+    }
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,.08);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .95rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .trust-text { display: flex; flex-direction: column; }
+    .trust-text strong { font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
+    .trust-text span { font-size: .72rem; color: #999; margin-top: 1px; }
+
+    /* =========================================
+       SECTION COMMONS
+    ========================================= */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .section-head { text-align: center; margin-bottom: 3.5rem; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: .8rem;
+    }
+    .section-title { color: var(--dark); }
+    .section-title em { font-style: italic; color: var(--red); }
+    .section-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--red);
+      margin: 1rem auto 0;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       CATEGORY GRID (Amazon-style)
+    ========================================= */
+    .categories { background: var(--cream); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+    .cat-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      background: var(--dark);
+      box-shadow: var(--shadow-sm);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .cat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .cat-card:hover img { transform: scale(1.06); }
+    .cat-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(28,25,23,.88) 100%);
+    }
+    .cat-card-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.2rem 1rem;
+    }
+    .cat-card-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .35rem;
+    }
+    .cat-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+    }
+    .cat-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-top: .5rem;
+      transition: color .2s;
+    }
+    .cat-card:hover .cat-card-link { color: var(--white); }
+
+    /* =========================================
+       FEATURED PRODUCTS
+    ========================================= */
+    .products { background: var(--white); }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+    .product-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(28,25,23,.07);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .product-img-wrap img {
+      transition: transform .5s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: .9rem;
+      left: .9rem;
+      background: var(--red);
+      color: var(--white);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 20px;
+    }
+    .product-actions-wrap {
+      position: absolute;
+      bottom: .8rem;
+      right: .8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: var(--transition);
+    }
+    .product-card:hover .product-actions-wrap { opacity: 1; transform: translateX(0); }
+    .product-action-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+    .product-action-btn:hover { background: var(--red); color: var(--white); }
+    .product-body {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-category {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .4rem;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: .6rem;
+      line-height: 1.3;
+    }
+    .product-desc {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: 1rem;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+    .add-list-btn {
+      flex: 1;
+      padding: .65rem 1rem;
+      background: var(--cream);
+      color: var(--dark);
+      border: 1.5px solid rgba(28,25,23,.15);
+      border-radius: var(--radius);
+      font-family: 'Jost', sans-serif;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+    }
+    .add-list-btn:hover { background: var(--dark); color: var(--white); border-color: var(--dark); }
+    .add-list-btn.in-list { background: var(--red); color: var(--white); border-color: var(--red); }
+    .add-list-btn.in-list:hover { background: var(--red-dk); border-color: var(--red-dk); }
+    .product-link-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      background: var(--dark);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .product-link-btn:hover { background: var(--red); }
+
+    /* =========================================
+       ABOUT SECTION
+    ========================================= */
+    .about { background: var(--cream); overflow: hidden; }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -2rem;
+      left: -2rem;
+      width: 40%;
+      height: 40%;
+      border: 3px solid var(--red);
+      border-radius: var(--radius-lg);
+      z-index: -1;
+    }
+    .about-tag {
+      position: absolute;
+      top: 1.5rem;
+      right: -1rem;
+      background: var(--red);
+      color: var(--white);
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .about-tag strong { display: block; font-size: 2rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .about-tag span { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+    .about-content .section-eyebrow { text-align: left; }
+    .about-content h2 { margin-bottom: 1.2rem; color: var(--dark); }
+    .about-content p { margin-bottom: 1.4rem; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(28,25,23,.1);
+      border-bottom: 1px solid rgba(28,25,23,.1);
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--red);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; display: block; }
+    .about-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+    /* =========================================
+       PROMO BANNER
+    ========================================= */
+    .promo {
+      position: relative;
+      padding: 6rem 2rem;
+      overflow: hidden;
+      background-attachment: fixed;
+    }
+    .promo-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .promo-bg img { object-fit: cover; }
+    .promo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(28,25,23,.7);
+    }
+    .promo-inner {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .promo-inner .section-eyebrow { color: var(--gold); }
+    .promo-inner h2 { color: var(--white); margin-bottom: 1rem; }
+    .promo-inner p { color: rgba(255,255,255,.75); margin-bottom: 2rem; font-size: 1.05rem; }
+    .promo-inner .btn-primary { font-size: .9rem; padding: 1.1rem 2.6rem; }
+
+    /* =========================================
+       TESTIMONIALS
+    ========================================= */
+    .testimonials { background: var(--white); }
+    .testi-track-wrap { overflow: hidden; }
+    .testi-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform .6s cubic-bezier(.4,0,.2,1);
+    }
+    .testi-card {
+      flex: 0 0 calc(33.333% - 1rem);
+      min-width: 0;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid rgba(28,25,23,.06);
+    }
+    .testi-stars { display: flex; gap: 3px; color: var(--gold); font-size: .85rem; margin-bottom: 1rem; }
+    .testi-text {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .testi-author { display: flex; align-items: center; gap: .9rem; }
+    .testi-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--warm);
+    }
+    .testi-name { font-weight: 600; font-size: .9rem; color: var(--dark); }
+    .testi-source { font-size: .72rem; color: var(--muted); margin-top: 1px; }
+    .testi-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .testi-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(28,25,23,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+    .testi-arrow:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+    .testi-dots { display: flex; gap: .5rem; }
+    .testi-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(28,25,23,.15);
+      transition: all .3s;
+      cursor: pointer;
+    }
+    .testi-dot.active { background: var(--red); width: 22px; border-radius: 4px; }
+
+    /* =========================================
+       INSTAGRAM GRID
+    ========================================= */
+    .instagram { background: var(--dark); padding: 4rem 2rem; }
+    .insta-head { text-align: center; margin-bottom: 2rem; }
+    .insta-head h2 { color: var(--white); }
+    .insta-head p { color: #999; font-size: .9rem; }
+    .insta-handle { color: var(--gold); font-weight: 600; font-size: 1rem; display: inline-block; margin: .5rem 0 1.5rem; }
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-width: 1400px;
+      margin: 0 auto 2rem;
+    }
+    .insta-cell {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #2a2520;
+      position: relative;
+      cursor: pointer;
+    }
+    .insta-cell img { transition: transform .5s ease; }
+    .insta-cell:hover img { transform: scale(1.08); }
+    .insta-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(196,30,42,.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .insta-cell:hover .insta-cell-overlay { opacity: 1; }
+    .insta-cell-overlay i { color: var(--white); font-size: 1.4rem; }
+    .insta-follow {
+      text-align: center;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background: #111;
+      padding: 5rem 2rem 0;
+      color: rgba(255,255,255,.75);
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand img { height: 48px; width: auto; object-fit: contain; filter: brightness(10); margin-bottom: 1.2rem; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; color: #888; max-width: 300px; margin-bottom: 1.5rem; }
+    .footer-social { display: flex; gap: .7rem; }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      color: #888;
+      transition: var(--transition);
+    }
+    .footer-social a:hover { background: var(--red); color: var(--white); }
+    .footer-col h5 {
+      font-family: 'Jost', sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul li { margin-bottom: .75rem; }
+    .footer-col ul li a { font-size: .85rem; color: #888; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-contact-item { display: flex; gap: .8rem; margin-bottom: 1rem; align-items: flex-start; }
+    .footer-contact-item i { color: var(--red); font-size: .9rem; margin-top: .15rem; flex-shrink: 0; }
+    .footer-contact-item a, .footer-contact-item span { font-size: .85rem; color: #888; transition: color .2s; display: block; }
+    .footer-contact-item a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      font-size: .78rem;
+      color: #555;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .footer-bottom a { color: #888; }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* =========================================
+       MY LIST PANEL
+    ========================================= */
+    .list-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28,25,23,.6);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s;
+      backdrop-filter: blur(3px);
+    }
+    .list-overlay.open { opacity: 1; pointer-events: all; }
+    .list-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: var(--white);
+      z-index: 2100;
+      transform: translateX(105%);
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .list-panel.open { transform: translateX(0); }
+    .list-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1.8rem;
+      border-bottom: 1px solid rgba(28,25,23,.08);
+      flex-shrink: 0;
+    }
+    .list-panel-title {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .list-panel-title i { color: var(--red); font-size: 1.1rem; }
+    .list-panel-title h3 { font-size: 1.3rem; font-weight: 700; color: var(--dark); font-family: 'Jost', sans-serif; }
+    .list-count-tag {
+      background: var(--red);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .2rem .55rem;
+      border-radius: 20px;
+    }
+    .list-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .list-close:hover { background: var(--dark); color: var(--white); }
+    .list-panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 1.8rem;
+    }
+    .list-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      gap: 1rem;
+      padding: 3rem 1rem;
+    }
+    .list-empty-icon { font-size: 3.5rem; color: var(--warm); }
+    .list-empty h4 { color: var(--dark); font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; }
+    .list-empty p { color: var(--muted); font-size: .9rem; }
+    .list-items { display: flex; flex-direction: column; gap: 1rem; }
+    .list-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem;
+      border: 1px solid rgba(28,25,23,.08);
+      border-radius: var(--radius-lg);
+      background: var(--cream);
+      transition: var(--transition);
+    }
+    .list-item:hover { box-shadow: var(--shadow-sm); }
+    .list-item-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--warm);
+    }
+    .list-item-info { flex: 1; }
+    .list-item-cat { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .list-item-name { font-weight: 600; font-size: .9rem; color: var(--dark); margin: .2rem 0; line-height: 1.3; }
+    .list-item-remove {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      transition: var(--transition);
+      flex-shrink: 0;
+      margin-top: .2rem;
+    }
+    .list-item-remove:hover { background: #fee2e2; color: #ef4444; }
+    .list-panel-footer {
+      padding: 1.5rem 1.8rem;
+      border-top: 1px solid rgba(28,25,23,.08);
+      flex-shrink: 0;
+      background: var(--white);
+    }
+    .enquire-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: 1.1rem 1.5rem;
+      background: #25D366;
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-family: 'Jost', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .enquire-btn:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,.35); }
+    .enquire-btn i { font-size: 1.1rem; }
+    .enquire-note { font-size: .72rem; color: var(--muted); text-align: center; margin-top: .7rem; }
+    .list-panel-footer .btn-ghost {
+      width: 100%;
+      justify-content: center;
+      font-size: .75rem;
+      padding: .7rem;
+      border-color: rgba(28,25,23,.15);
+      color: var(--muted);
+      margin-top: .7rem;
+    }
+
+    /* =========================================
+       TOAST
+    ========================================= */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--dark);
+      color: var(--white);
+      padding: .85rem 1.5rem;
+      border-radius: 30px;
+      font-size: .82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success i { color: #4ade80; }
+    .toast.removed i { color: #f87171; }
+
+    /* =========================================
+       FLOATING WHATSAPP BTN
+    ========================================= */
+    .wa-float {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      z-index: 900;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.65); }
+
+    /* =========================================
+       SCROLL TO TOP
+    ========================================= */
+    .scroll-top {
+      position: fixed;
+      bottom: 1.8rem;
+      right: 5rem;
+      width: 44px;
+      height: 44px;
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 900;
+      box-shadow: var(--shadow-md);
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { background: var(--red); transform: translateY(-2px); }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1100px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .about-inner { gap: 3rem; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .trust-inner { grid-template-columns: repeat(2, 1fr); }
+      .testi-card { flex: 0 0 calc(50% - .75rem); }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-img-wrap { aspect-ratio: 16/9; max-height: 400px; }
+      .about-img-wrap::after { display: none; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .topbar-inner { grid-template-columns: 1fr; }
+      .topbar-left, .topbar-right { display: none; }
+      .topbar-center { font-size: .75rem; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 3.5rem 1.2rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .product-body { padding: .9rem; }
+      .product-name { font-size: 1rem; }
+      .trust-inner { grid-template-columns: 1fr 1fr; gap: .8rem; }
+      .trust-text strong { font-size: .75rem; }
+      .trust-text span { display: none; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .testi-card { flex: 0 0 calc(100% - 0px); }
+      .insta-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+      .hero { height: 70vh; }
+      .hero-content { padding: 0 1.5rem; }
+      .wa-float { bottom: 1.2rem; right: 1.2rem; width: 50px; height: 50px; font-size: 1.3rem; }
+      .scroll-top { bottom: 1.2rem; right: 4.2rem; }
+      .list-panel { width: 100vw; }
+      .nav-inner { padding: 0 1.2rem; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== TOP BAR ===================== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <i class="fa-regular fa-clock"></i>&nbsp; Open Everyday: 11:00 AM – 08:00 PM
+    </div>
+    <div class="topbar-center">
+      <a href="https://cherrypickindia.in/luxury/" target="_blank">🎁 SALE UPTO 50% OFF — Shop Now &rarr;</a>
+    </div>
+    <div class="topbar-right">
+      <a href="https://www.google.com/maps/place/Cherrypick+India+Furniture/@12.943424,77.6213828,15z" target="_blank">
+        <i class="fa-solid fa-location-dot"></i> Koramangala, Bangalore
+      </a>
+      <a href="tel:+919108953820"><i class="fa-solid fa-phone"></i> +91 91089 53820</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="site-header">
+  <div class="nav-inner">
+    <!-- Logo -->
+    <a class="nav-logo" href="#">
+      <img src="https://www.cherrypickindia.in/wp-content/uploads/2024/10/logo.png" alt="CherryPick India" />
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <div class="nav-item">
+        <a class="nav-link" href="https://cherrypickindia.in/product-category/living-room-furniture/" target="_blank">
+          Living Room <i class="fa-solid fa-chevron-down arrow" style="font-size:.55rem;"></i>
+        </a>
+        <div class="dropdown">
+          <a href="https://cherrypickindia.in/product-category/living-room/leather-sofa/" target="_blank">Leather Sofa</a>
+          <a href="https://cherrypickindia.in/product-category/living-room/fabric-sofa/" target="_blank">Fabric Sofa</a>
+          <a href="https://cherrypickindia.in/product-category/living-room/coffee-table/" target="_blank">Coffee Table / TV Unit</a>
+          <a href="https://cherrypickindia.in/wp-content/uploads/2021/12/Cabinet-Console.pdf" target="_blank">Cabinet &amp; Console</a>
+          <a href="https://cherrypickindia.in/product-category/living-room/relaxing-chairs/" target="_blank">Relaxing Chairs</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://cherrypickindia.in/product-category/dining-bar/" target="_blank">
+          Dining <i class="fa-solid fa-chevron-down arrow" style="font-size:.55rem;"></i>
+        </a>
+        <div class="dropdown">
+          <a href="https://cherrypickindia.in/product-category/dining-bar/dining-table/" target="_blank">6 &amp; 8 Seater Dining Table</a>
+          <a href="https://cherrypickindia.in/product-category/dining-bar/dining-chairs/" target="_blank">Dining Chairs</a>
+          <a href="https://cherrypickindia.in/product-category/dining-bar/consoles/" target="_blank">Consoles</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://cherrypickindia.in/product-category/living-room/recliners-home-theatre/" target="_blank">
+          Home Theater <i class="fa-solid fa-chevron-down arrow" style="font-size:.55rem;"></i>
+        </a>
+        <div class="dropdown">
+          <a href="https://cherrypickindia.in/product-category/living-room/recliners-home-theatre/" target="_blank">Recliners &amp; Sofa</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://www.cherrypickindia.in/new-arrival-furniture/" target="_blank">New Arrivals</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://www.cherrypickindia.in/video-gallery/" target="_blank">Videos</a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://www.cherrypickindia.in/testimonials/" target="_blank">Testimonials</a>
+      </div>
+    </nav>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <button class="nav-btn" id="search-toggle" aria-label="Search" title="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="nav-btn list-btn" id="list-toggle" aria-label="My List" title="My List">
+        <i class="fa-solid fa-heart"></i>
+        <span class="list-badge" id="list-badge">0</span>
+      </button>
+      <a href="tel:+919108953820" class="nav-btn" aria-label="Call Us" title="Call Us" style="color:var(--dark);">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH BAR ===================== -->
+<div class="search-bar" id="search-bar" role="search">
+  <i class="fa-solid fa-magnifying-glass" style="color:var(--muted);font-size:1.1rem;"></i>
+  <input type="search" placeholder="Search for sofas, dining tables, chairs…" id="search-input" />
+  <button class="search-close" id="search-close" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <button class="mobile-menu-close" id="mobile-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <div class="mob-nav-item">
+    <button class="mob-nav-link" data-target="mob-living">Living Room <i class="fa-solid fa-chevron-down"></i></button>
+    <div class="mob-submenu" id="mob-living">
+      <a href="https://cherrypickindia.in/product-category/living-room/leather-sofa/" target="_blank">Leather Sofa</a>
+      <a href="https://cherrypickindia.in/product-category/living-room/fabric-sofa/" target="_blank">Fabric Sofa</a>
+      <a href="https://cherrypickindia.in/product-category/living-room/coffee-table/" target="_blank">Coffee Table / TV Unit</a>
+      <a href="https://cherrypickindia.in/product-category/living-room/relaxing-chairs/" target="_blank">Relaxing Chairs</a>
+    </div>
+  </div>
+  <div class="mob-nav-item">
+    <button class="mob-nav-link" data-target="mob-dining">Dining <i class="fa-solid fa-chevron-down"></i></button>
+    <div class="mob-submenu" id="mob-dining">
+      <a href="https://cherrypickindia.in/product-category/dining-bar/dining-table/" target="_blank">6 &amp; 8 Seater Dining Table</a>
+      <a href="https://cherrypickindia.in/product-category/dining-bar/dining-chairs/" target="_blank">Dining Chairs</a>
+      <a href="https://cherrypickindia.in/product-category/dining-bar/consoles/" target="_blank">Consoles</a>
+    </div>
+  </div>
+  <div class="mob-nav-item">
+    <a href="https://cherrypickindia.in/product-category/living-room/recliners-home-theatre/" target="_blank" class="mob-nav-link" style="display:block;">Home Theater</a>
+  </div>
+  <div class="mob-nav-item">
+    <a href="https://www.cherrypickindia.in/new-arrival-furniture/" target="_blank" class="mob-nav-link" style="display:block;">New Arrivals</a>
+  </div>
+  <div class="mob-nav-item">
+    <a href="https://www.cherrypickindia.in/video-gallery/" target="_blank" class="mob-nav-link" style="display:block;">Videos</a>
+  </div>
+  <div class="mob-nav-item">
+    <a href="https://www.cherrypickindia.in/testimonials/" target="_blank" class="mob-nav-link" style="display:block;">Testimonials</a>
+  </div>
+  <div style="margin-top:2rem; display:flex; flex-direction:column; gap:.8rem;">
+    <a href="tel:+919108953820" class="btn btn-primary" style="justify-content:center;"><i class="fa-solid fa-phone"></i> Call Us</a>
+    <a href="https://wa.me/919108953820?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20furniture%20collection." target="_blank" class="btn btn-dark" style="justify-content:center; background:#25D366; border-color:#25D366;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO SLIDER ===================== -->
+<section class="hero" id="hero" aria-label="Hero banner">
+  <!-- Slide 1 -->
+  <div class="hero-slide active" role="img" aria-label="Brooklyn Leather Sofa">
+    <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/Brooklyn-Leather-Sofa.jpg" alt="Brooklyn Leather Sofa" loading="eager" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span> New Collection 2026</div>
+      <h1 class="hero-title">Luxury Redefined<br/>For Your Home</h1>
+      <p class="hero-subtitle">Discover Bangalore's finest furniture showroom. Curated collections of premium sofas, dining sets & home theatre furniture.</p>
+      <div class="hero-ctas">
+        <a href="https://cherrypickindia.in/product-category/living-room-furniture/" target="_blank" class="btn btn-primary"><i class="fa-solid fa-couch"></i> Explore Collection</a>
+        <button class="btn btn-outline" onclick="document.getElementById('list-toggle').click()"><i class="fa-solid fa-heart"></i> My List</button>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="hero-slide" role="img" aria-label="Divine Marble Dining Table">
+    <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/DIVINE-–-White-Onyx-Marble-Dining-Table.jpg" alt="Divine White Onyx Marble Dining Table" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span> Dining Collection</div>
+      <h1 class="hero-title">Elevate Your<br/>Dining Experience</h1>
+      <p class="hero-subtitle">Handcrafted marble & onyx dining tables that turn every meal into a luxurious occasion.</p>
+      <div class="hero-ctas">
+        <a href="https://cherrypickindia.in/product-category/dining-bar/" target="_blank" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> View Dining</a>
+        <a href="https://www.google.com/maps/place/Cherrypick+India+Furniture/@12.943424,77.6213828,15z" target="_blank" class="btn btn-outline"><i class="fa-solid fa-location-dot"></i> Visit Showroom</a>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="hero-slide" role="img" aria-label="Relaxer Home Theater">
+    <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/IMG-–-DIVANI-RELAXER-LARGE-WITH-POWER-–-3-MOTOR-1.jpg" alt="IMG Divani Relaxer" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span> Home Theater</div>
+      <h1 class="hero-title">Cinema-Grade<br/>Comfort at Home</h1>
+      <p class="hero-subtitle">Premium power recliners & home theater seating that transforms your living room into a private cinema.</p>
+      <div class="hero-ctas">
+        <a href="https://cherrypickindia.in/product-category/living-room/recliners-home-theatre/" target="_blank" class="btn btn-primary"><i class="fa-solid fa-film"></i> Explore Recliners</a>
+        <a href="tel:+919108953820" class="btn btn-outline"><i class="fa-solid fa-phone"></i> +91 91089 53820</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider Controls -->
+  <div class="hero-dots" role="tablist" aria-label="Slide indicators">
+    <button class="hero-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+    <button class="hero-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+    <button class="hero-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+  </div>
+  <div class="hero-arrows">
+    <button class="hero-arrow" id="prev-slide" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="hero-arrow" id="next-slide" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- ===================== TRUST BAR ===================== -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item reveal">
+      <div class="trust-icon"><i class="fa-solid fa-star"></i></div>
+      <div class="trust-text"><strong>4.6 Google Rating</strong><span>500+ Happy Customers</span></div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.1s">
+      <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+      <div class="trust-text"><strong>Free Delivery</strong><span>Pan Bangalore</span></div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.2s">
+      <div class="trust-icon"><i class="fa-solid fa-award"></i></div>
+      <div class="trust-text"><strong>Luxury Imports</strong><span>European Collections</span></div>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:.3s">
+      <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+      <div class="trust-text"><strong>Expert Guidance</strong><span>In-Store &amp; Online</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Browse By Room</span>
+      <h2 class="section-title">Shop by <em>Category</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/living-room/leather-sofa/" target="_blank" style="transition-delay:.05s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2023/12/4-Seater-Leather-Sofa.jpg" alt="Leather Sofa" loading="lazy" onerror="this.src='https://www.cherrypickindia.in/wp-content/uploads/2020/07/brooklyn-leather-sofa.jpg'" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Living Room</div>
+          <div class="cat-card-name">Leather Sofa</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/living-room/fabric-sofa/" target="_blank" style="transition-delay:.1s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2021/02/CASA-BLUE-1.jpg" alt="Fabric Sofa" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Living Room</div>
+          <div class="cat-card-name">Fabric Sofa</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/living-room/relaxing-chairs/" target="_blank" style="transition-delay:.15s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2020/08/Leas-Chair-1-684x1024-1.jpg" alt="Relaxing Chairs" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Living Room</div>
+          <div class="cat-card-name">Relaxing Chairs</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/dining-bar/dining-table/" target="_blank" style="transition-delay:.2s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2020/08/Half-Moon-1-684x1024-1.jpg" alt="Dining Tables" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Dining Room</div>
+          <div class="cat-card-name">Dining Tables</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/dining-bar/dining-chairs/" target="_blank" style="transition-delay:.25s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2024/10/Dining-Chairs.jpg" alt="Dining Chairs" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Dining Room</div>
+          <div class="cat-card-name">Dining Chairs</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/living-room/coffee-table/" target="_blank" style="transition-delay:.3s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2023/12/Coffee-Table.jpg" alt="Coffee Tables" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Living Room</div>
+          <div class="cat-card-name">Coffee Tables</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/living-room/recliners-home-theatre/" target="_blank" style="transition-delay:.35s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/IMG-–-DIVANI-RELAXER-LARGE-WITH-POWER-–-3-MOTOR-1.jpg" alt="Home Theater" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Home Theater</div>
+          <div class="cat-card-name">Recliners &amp; Sofas</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+      <a class="cat-card reveal" href="https://cherrypickindia.in/product-category/dining-bar/consoles/" target="_blank" style="transition-delay:.4s">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2024/10/Consoles.jpg" alt="Consoles" loading="lazy" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <div class="cat-card-label">Dining Room</div>
+          <div class="cat-card-name">Consoles</div>
+          <div class="cat-card-link">Shop Now <i class="fa-solid fa-arrow-right" style="font-size:.6rem;"></i></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED PRODUCTS ===================== -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Hand-Picked For You</span>
+      <h2 class="section-title">Modern Furniture <em>Collections</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card reveal" style="transition-delay:.05s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2020/08/Half-Moon-1-684x1024-1.jpg" alt="Half Moon Dining Table" loading="lazy" />
+          <span class="product-badge">Bestseller</span>
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/half-moon-dining-table/" target="_blank" class="product-action-btn" title="View Product"><i class="fa-solid fa-eye"></i></a>
+            <a href="https://www.instagram.com/cherrypick.in/" target="_blank" class="product-action-btn" title="View on Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Dining Room</div>
+          <div class="product-name">Half Moon Dining Table</div>
+          <p class="product-desc">Elegant half-moon design dining table — a statement piece that redefines your dining space.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="1" data-name="Half Moon Dining Table" data-img="https://www.cherrypickindia.in/wp-content/uploads/2020/08/Half-Moon-1-684x1024-1.jpg" data-cat="Dining Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/half-moon-dining-table/" target="_blank" class="product-link-btn" title="View Full Details"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card reveal" style="transition-delay:.1s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/IMG-–-DIVANI-RELAXER-LARGE-WITH-POWER-–-3-MOTOR-1.jpg" alt="IMG Divani Power Relaxer" loading="lazy" />
+          <span class="product-badge">New Arrival</span>
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/img-divani-relaxer-large-with-power-3-motor/" target="_blank" class="product-action-btn" title="View Product"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Home Theater</div>
+          <div class="product-name">IMG Divani Power Relaxer</div>
+          <p class="product-desc">Large power recliner with 3-motor system. Ultimate home cinema comfort engineered for luxury.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="2" data-name="IMG Divani Power Relaxer" data-img="https://www.cherrypickindia.in/wp-content/uploads/2026/03/IMG-–-DIVANI-RELAXER-LARGE-WITH-POWER-–-3-MOTOR-1.jpg" data-cat="Home Theater">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/img-divani-relaxer-large-with-power-3-motor/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card reveal" style="transition-delay:.15s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2021/02/CASA-BLUE-1.jpg" alt="Casa Blue Easy Chair" loading="lazy" />
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/casa-blue-easy-chair/" target="_blank" class="product-action-btn"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Living Room</div>
+          <div class="product-name">Casa Blue Easy Chair</div>
+          <p class="product-desc">Bold, vibrant Casa Blue accent chair — perfect for adding character to your living room.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="3" data-name="Casa Blue Easy Chair" data-img="https://www.cherrypickindia.in/wp-content/uploads/2021/02/CASA-BLUE-1.jpg" data-cat="Living Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/casa-blue-easy-chair/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card reveal" style="transition-delay:.2s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2020/08/Leas-Chair-1-684x1024-1.jpg" alt="Luna Chair with Foot Rest" loading="lazy" />
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/leas-chair/" target="_blank" class="product-action-btn"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Living Room</div>
+          <div class="product-name">Luna Chair + Foot Rest</div>
+          <p class="product-desc">Ergonomically designed Luna chair with matching footrest — your evening reading companion.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="4" data-name="Luna Chair with Foot Rest" data-img="https://www.cherrypickindia.in/wp-content/uploads/2020/08/Leas-Chair-1-684x1024-1.jpg" data-cat="Living Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/leas-chair/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card reveal" style="transition-delay:.05s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/DIVINE-–-White-Onyx-Marble-Dining-Table.jpg" alt="Divine White Onyx Dining Table" loading="lazy" />
+          <span class="product-badge">Luxury</span>
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/divine/" target="_blank" class="product-action-btn"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Dining Room</div>
+          <div class="product-name">Divine Onyx Marble Dining</div>
+          <p class="product-desc">White Onyx marble dining table — a masterpiece that commands attention in any space.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="5" data-name="Divine White Onyx Marble Dining Table" data-img="https://www.cherrypickindia.in/wp-content/uploads/2026/03/DIVINE-–-White-Onyx-Marble-Dining-Table.jpg" data-cat="Dining Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/divine/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card reveal" style="transition-delay:.1s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/Brooklyn-Leather-Sofa.jpg" alt="Brooklyn Leather Sofa" loading="lazy" />
+          <span class="product-badge">Bestseller</span>
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/brooklyn-leather-sofa/" target="_blank" class="product-action-btn"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Living Room</div>
+          <div class="product-name">Brooklyn Leather Sofa</div>
+          <p class="product-desc">Iconic Brooklyn-style genuine leather sofa — timeless design meets unbeatable comfort.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="6" data-name="Brooklyn Leather Sofa" data-img="https://www.cherrypickindia.in/wp-content/uploads/2026/03/Brooklyn-Leather-Sofa.jpg" data-cat="Living Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/brooklyn-leather-sofa/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card reveal" style="transition-delay:.15s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/RIO-DINING-CHAIR-.jpg" alt="Rio Dining Chair" loading="lazy" />
+          <span class="product-badge">New</span>
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/rio-dining-chair/" target="_blank" class="product-action-btn"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Dining Room</div>
+          <div class="product-name">Rio Dining Chair</div>
+          <p class="product-desc">Sleek, contemporary Rio dining chair — built to complement both modern and classic dining tables.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="7" data-name="Rio Dining Chair" data-img="https://www.cherrypickindia.in/wp-content/uploads/2026/03/RIO-DINING-CHAIR-.jpg" data-cat="Dining Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/rio-dining-chair/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card reveal" style="transition-delay:.2s">
+        <div class="product-img-wrap">
+          <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/Black-pearl.jpg" alt="Black Pearl Coffee Table" loading="lazy" />
+          <div class="product-actions-wrap">
+            <a href="https://cherrypickindia.in/product/black-pearl-coffee-side-table/" target="_blank" class="product-action-btn"><i class="fa-solid fa-eye"></i></a>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Living Room</div>
+          <div class="product-name">Black Pearl Coffee Table</div>
+          <p class="product-desc">Dramatic black pearl finish coffee & side table — the perfect luxurious accent piece.</p>
+          <div class="product-footer">
+            <button class="add-list-btn" data-id="8" data-name="Black Pearl Coffee & Side Table" data-img="https://www.cherrypickindia.in/wp-content/uploads/2026/03/Black-pearl.jpg" data-cat="Living Room">
+              <i class="fa-regular fa-heart"></i> Add to List
+            </button>
+            <a href="https://cherrypickindia.in/product/black-pearl-coffee-side-table/" target="_blank" class="product-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT SECTION ===================== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap reveal">
+        <img src="https://cherrypickindia.in/wp-content/uploads/2023/08/Cherrypick-Furniture.jpg" alt="CherryPick India Furniture Showroom" loading="lazy" />
+        <div class="about-tag">
+          <strong>4.6</strong>
+          <span>Google Rating</span>
+        </div>
+      </div>
+      <div class="about-content reveal" style="transition-delay:.15s">
+        <span class="section-eyebrow">About Us</span>
+        <h2>The Best Furniture<br/>Store in <em>Bangalore</em></h2>
+        <p>Recognised as Bangalore's premier luxury furniture destination, CherryPick India curates an exceptional range of living room, dining room, and home theater furniture — all designed to bring comfort and style into your home.</p>
+        <p>Our team of expert designers and consultants help you find the perfect pieces that reflect your unique taste, whether you're drawn to contemporary European styles or classic Indian aesthetics.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-num">8+</span>
+            <span class="stat-label">Years of Trust</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">50%</span>
+            <span class="stat-label">Current Sale</span>
+          </div>
+        </div>
+        <div class="about-actions">
+          <a href="https://g.co/kgs/u34TZJy" target="_blank" class="btn btn-dark"><i class="fa-brands fa-google"></i> Read Reviews</a>
+          <a href="https://cherrypickindia.in/virtualtour/" target="_blank" class="btn btn-ghost"><i class="fa-solid fa-street-view"></i> 360° Virtual Tour</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROMO BANNER ===================== -->
+<div class="promo reveal">
+  <div class="promo-bg">
+    <img src="https://cherrypickindia.in/wp-content/uploads/2023/12/luxury.jpg" alt="Luxury Furniture" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg, #1C1917 0%, #3D3530 100%)'" />
+  </div>
+  <div class="promo-overlay"></div>
+  <div class="promo-inner">
+    <span class="section-eyebrow">Limited Time Offer</span>
+    <h2>Luxury Furniture Sale<br/>Upto 50% Off</h2>
+    <p>Visit our Koramangala showroom or browse our collection online. Exclusive pieces won't last long — secure yours today.</p>
+    <a href="https://cherrypickindia.in/luxury/" target="_blank" class="btn btn-primary"><i class="fa-solid fa-tag"></i> Shop The Sale</a>
+  </div>
+</div>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">What Our Clients Say</span>
+      <h2 class="section-title">Real Stories, Real <em>Happiness</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testi-track">
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I must say great collection of dining table at Cherry Pick. Had visited multiple furniture showrooms, however I found collection at cherry pick way above the rest. Santhosh from Sales team is very helpful and courteous – knowledgeable and supportive."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2021/11/unnamed-7.png" alt="R K Biswal" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">R K Biswal</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Cherry pick is the best furniture store in Bangalore if you are looking for trendy furniture. I bought Italian marble dining table from here. Right from sales advisor Mr Nadeem till delivery boys, all were absolutely professional and committed."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2022/01/Sandeep-Singh-Kalra.png" alt="Sandeep Singh Kalra" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Sandeep Singh Kalra</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Best Place for your Luxury Furniture. Their suggestions and delivery is outstanding! Santosh became a good friend since I visited the store. The entire team of Cherrypick supports you! Great experience!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2021/11/unnamed-4.png" alt="Rajeev Jha" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Rajeev Jha</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I have been shopping for a dining table and found both quality and stylish pieces. Bought an Onyx dining table which is a beautiful piece of art. Very supportive team, special thanks to Christina. Extremely satisfied and strongly recommend Cherry Pick."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2021/11/unnamed-3.png" alt="Prem Chand Majeti" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Prem Chand Majeti</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"We have had excellent experience with Cherry Pick Bangalore. Charles manages the store and ensures speedy delivery and even change of option in the shortest time possible. Very professional and honest approach!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2021/11/unnamed-2.png" alt="Pankaj Thakkar" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Pankaj Thakkar</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Nice collection. Have taken sofa set, dining table and chairs from this place. Christina helped in coordinating well and prompt delivery and good service too. Thanks Cherrypick for adding beauty to our home."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2021/11/unnamed-5.png" alt="Khushbu Goel" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Khushbu Goel</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I had an amazing time shopping for a sofa and a comfy chair at Cherry Pick. The staff are extremely courteous. The furniture is top notch in quality and the options are plenty. A special thanks to Charles for making the experience simple and stress free."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2020/10/clientm.png" alt="Sagar Krishna" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Sagar Krishna</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"After exploring a lot of stores for genuine leather sofa, we found Cherry Pick. Special mention to Santosh, for being the non-pushy salesman who understood our requirements. Cherry-pick must be in one's shortlist when shopping for premium furniture in Bengaluru."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><img src="https://www.cherrypickindia.in/wp-content/uploads/2021/11/unnamed.png" alt="Venkat Reddy" loading="lazy" /></div>
+            <div>
+              <div class="testi-name">Venkat Reddy</div>
+              <div class="testi-source"><i class="fa-brands fa-google" style="color:#EA4335;"></i> Google Review</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="testi-arrow" id="testi-prev" aria-label="Previous testimonials"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="testi-dots" id="testi-dots"></div>
+      <button class="testi-arrow" id="testi-next" aria-label="Next testimonials"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INSTAGRAM SECTION ===================== -->
+<section class="instagram" id="instagram">
+  <div class="insta-head reveal">
+    <p>Follow us for daily inspiration</p>
+    <a href="https://www.instagram.com/cherrypick.in/" target="_blank" class="insta-handle">@cherrypick.in</a>
+    <h2>Our <em style="color:var(--gold);">Instagram</em> Feed</h2>
+  </div>
+  <div class="insta-grid">
+    <div class="insta-cell reveal" style="transition-delay:.05s">
+      <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/Brooklyn-Leather-Sofa.jpg" alt="CherryPick Instagram" loading="lazy" />
+        <div class="insta-cell-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+    <div class="insta-cell reveal" style="transition-delay:.1s">
+      <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/DIVINE-–-White-Onyx-Marble-Dining-Table.jpg" alt="CherryPick Instagram" loading="lazy" />
+        <div class="insta-cell-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+    <div class="insta-cell reveal" style="transition-delay:.15s">
+      <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2026/03/IMG-–-DIVANI-RELAXER-LARGE-WITH-POWER-–-3-MOTOR-1.jpg" alt="CherryPick Instagram" loading="lazy" />
+        <div class="insta-cell-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+    <div class="insta-cell reveal" style="transition-delay:.2s">
+      <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2021/02/CASA-BLUE-1.jpg" alt="CherryPick Instagram" loading="lazy" />
+        <div class="insta-cell-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+    <div class="insta-cell reveal" style="transition-delay:.25s">
+      <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2024/10/Dining-Chairs.jpg" alt="CherryPick Instagram" loading="lazy" />
+        <div class="insta-cell-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+    <div class="insta-cell reveal" style="transition-delay:.3s">
+      <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener">
+        <img src="https://www.cherrypickindia.in/wp-content/uploads/2023/12/Coffee-Table.jpg" alt="CherryPick Instagram" loading="lazy" />
+        <div class="insta-cell-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+  </div>
+  <div class="insta-follow">
+    <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);">
+      <i class="fa-brands fa-instagram"></i> Follow on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="footer">
+  <div class="footer-inner">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <img src="https://www.cherrypickindia.in/wp-content/uploads/2024/10/logo.png" alt="CherryPick India" />
+      <p>Bangalore's premier luxury furniture showroom. Curating exceptional collections of European and contemporary furniture for discerning homes since 2017.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/cherrypickindia/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/cherrypick.in/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://in.pinterest.com/cherrypickfurniture/" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="https://www.youtube.com/@cherrypickindiafurnitureba3374" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://wa.me/919108953820" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <!-- Living Room Links -->
+    <div class="footer-col">
+      <h5>Living Room</h5>
+      <ul>
+        <li><a href="https://cherrypickindia.in/product-category/living-room/leather-sofa/" target="_blank">Leather Sofa</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/living-room/fabric-sofa/" target="_blank">Fabric Sofa</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/living-room/coffee-table/" target="_blank">Coffee Table / TV Unit</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/living-room/relaxing-chairs/" target="_blank">Relaxing Chairs</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/living-room/recliners-home-theatre/" target="_blank">Recliners</a></li>
+        <li><a href="https://www.cherrypickindia.in/new-arrival-furniture/" target="_blank">New Arrivals</a></li>
+      </ul>
+    </div>
+
+    <!-- Dining Links -->
+    <div class="footer-col">
+      <h5>Dining Room</h5>
+      <ul>
+        <li><a href="https://cherrypickindia.in/product-category/dining-bar/dining-table/" target="_blank">6 Seater Dining Table</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/dining-bar/dining-table/" target="_blank">8 Seater Dining Table</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/dining-bar/dining-table/" target="_blank">10 Seater Dining Table</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/dining-bar/dining-chairs/" target="_blank">Dining Chairs</a></li>
+        <li><a href="https://cherrypickindia.in/product-category/dining-bar/consoles/" target="_blank">Consoles</a></li>
+        <li><a href="https://cherrypickindia.in/luxury/" target="_blank">Sale Upto 50% Off</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <div class="footer-contact-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <a href="https://www.google.com/maps/place/Cherrypick+India+Furniture/@12.943424,77.6213828,15z" target="_blank">
+          Cherrypick India Furniture<br/>Koramangala, Bangalore
+        </a>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fa-solid fa-phone"></i>
+        <a href="tel:+919108953820">+91 91089 53820</a>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fa-brands fa-whatsapp"></i>
+        <a href="https://wa.me/919108953820" target="_blank">WhatsApp Us</a>
+      </div>
+      <div class="footer-contact-item">
+        <i class="fa-regular fa-clock"></i>
+        <span>Open Everyday<br/>11:00 AM – 08:00 PM</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CherryPick India — Best Furniture Showroom in Bangalore. All rights reserved.</p>
+    <p>Designed with ❤️ for <a href="https://www.cherrypickindia.in/" target="_blank">cherrypickindia.in</a></p>
+  </div>
+</footer>
+
+<!-- ===================== MY LIST PANEL ===================== -->
+<div class="list-overlay" id="list-overlay"></div>
+<div class="list-panel" id="list-panel" role="dialog" aria-label="My Enquiry List" aria-modal="true">
+  <div class="list-panel-header">
+    <div class="list-panel-title">
+      <i class="fa-solid fa-heart"></i>
+      <h3>My List</h3>
+      <span class="list-count-tag" id="list-count-tag">0</span>
+    </div>
+    <button class="list-close" id="list-panel-close" aria-label="Close my list"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="list-panel-body" id="list-body">
+    <div class="list-empty" id="list-empty">
+      <div class="list-empty-icon"><i class="fa-regular fa-heart"></i></div>
+      <h4>Your list is empty</h4>
+      <p>Add pieces you love by clicking "Add to List" on any product card.</p>
+      <button class="btn btn-dark btn-sm" onclick="toggleList()">Browse Products</button>
+    </div>
+    <div class="list-items" id="list-items" style="display:none;"></div>
+  </div>
+  <div class="list-panel-footer" id="list-footer" style="display:none;">
+    <button class="enquire-btn" id="enquire-wa-btn">
+      <i class="fa-brands fa-whatsapp"></i>
+      Enquire via WhatsApp
+    </button>
+    <p class="enquire-note">Your list will be sent as a WhatsApp message to our team for a quick response.</p>
+    <button class="btn btn-ghost" onclick="clearList()">Clear All Items</button>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ===================== FLOATING BUTTONS ===================== -->
+<a href="https://wa.me/919108953820?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20your%20furniture%20collection." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button class="scroll-top" id="scroll-top" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+(function() {
+  'use strict';
+
+  /* ============ MY LIST STATE ============ */
+  let myList = JSON.parse(localStorage.getItem('cp_mylist') || '[]');
+  function saveList() { localStorage.setItem('cp_mylist', JSON.stringify(myList)); }
+
+  /* ============ RENDER MY LIST ============ */
+  function renderList() {
+    const count = myList.length;
+    const badge = document.getElementById('list-badge');
+    const countTag = document.getElementById('list-count-tag');
+    const empty = document.getElementById('list-empty');
+    const items = document.getElementById('list-items');
+    const footer = document.getElementById('list-footer');
+
+    badge.textContent = count;
+    badge.classList.toggle('visible', count > 0);
+    countTag.textContent = count;
+
+    if (count === 0) {
+      empty.style.display = 'flex';
+      items.style.display = 'none';
+      footer.style.display = 'none';
+    } else {
+      empty.style.display = 'none';
+      items.style.display = 'flex';
+      footer.style.display = 'block';
+      items.innerHTML = myList.map(item => `
+        <div class="list-item" data-id="${item.id}">
+          <div class="list-item-img">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'" />
+          </div>
+          <div class="list-item-info">
+            <div class="list-item-cat">${item.cat}</div>
+            <div class="list-item-name">${item.name}</div>
+          </div>
+          <button class="list-item-remove" onclick="removeFromList(${item.id})" aria-label="Remove ${item.name}">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Update all add-list buttons
+    document.querySelectorAll('.add-list-btn').forEach(btn => {
+      const id = parseInt(btn.dataset.id);
+      const inList = myList.some(i => i.id === id);
+      btn.classList.toggle('in-list', inList);
+      btn.innerHTML = inList
+        ? '<i class="fa-solid fa-heart"></i> In Your List'
+        : '<i class="fa-regular fa-heart"></i> Add to List';
+    });
+  }
+
+  /* ============ ADD / REMOVE ============ */
+  function addToList(id, name, img, cat) {
+    if (!myList.some(i => i.id === id)) {
+      myList.push({ id, name, img, cat });
+      saveList();
+      renderList();
+      showToast(`<i class="fa-solid fa-heart"></i> <strong>${name}</strong> added to your list`, 'success');
+    } else {
+      removeFromList(id, false);
+      showToast(`<i class="fa-solid fa-heart-crack"></i> Removed from your list`, 'removed');
+    }
+  }
+
+  window.removeFromList = function(id, toast = true) {
+    const item = myList.find(i => i.id === id);
+    myList = myList.filter(i => i.id !== id);
+    saveList();
+    renderList();
+    if (toast && item) showToast(`Removed <strong>${item.name}</strong>`, 'removed');
+  };
+
+  window.clearList = function() {
+    myList = [];
+    saveList();
+    renderList();
+    showToast('Your list has been cleared', 'removed');
+  };
+
+  /* ============ WHATSAPP ENQUIRE ============ */
+  document.getElementById('enquire-wa-btn').addEventListener('click', function() {
+    if (myList.length === 0) return;
+    const items = myList.map((item, i) => `Item ${i + 1}) ${item.name}`).join('%0A');
+    const msg = `Hi%2C%20I%20want%20to%20enquire%20about%0A${items}`;
+    window.open(`https://wa.me/919108953820?text=${msg}`, '_blank', 'noopener');
+  });
+
+  /* ============ PANEL OPEN/CLOSE ============ */
+  function toggleList() {
+    const panel = document.getElementById('list-panel');
+    const overlay = document.getElementById('list-overlay');
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    overlay.classList.toggle('open', !isOpen);
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  }
+  window.toggleList = toggleList;
+  document.getElementById('list-toggle').addEventListener('click', toggleList);
+  document.getElementById('list-panel-close').addEventListener('click', toggleList);
+  document.getElementById('list-overlay').addEventListener('click', toggleList);
+
+  /* ============ ADD-TO-LIST BUTTONS ============ */
+  document.querySelectorAll('.add-list-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = parseInt(this.dataset.id);
+      const name = this.dataset.name;
+      const img = this.dataset.img;
+      const cat = this.dataset.cat;
+      addToList(id, name, img, cat);
+    });
+  });
+
+  /* ============ TOAST ============ */
+  function showToast(msg, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = msg;
+    container.appendChild(toast);
+    requestAnimationFrame(() => { requestAnimationFrame(() => { toast.classList.add('show'); }); });
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 400);
+    }, 3000);
+  }
+
+  /* ============ HEADER SCROLL ============ */
+  const header = document.getElementById('site-header');
+  const scrollTop = document.getElementById('scroll-top');
+  window.addEventListener('scroll', function() {
+    header.classList.toggle('scrolled', window.scrollY > 80);
+    scrollTop.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+
+  /* ============ HERO SLIDER ============ */
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let currentSlide = 0;
+  let sliderInterval;
+
+  window.goToSlide = function(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    resetInterval();
+  };
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  function resetInterval() {
+    clearInterval(sliderInterval);
+    sliderInterval = setInterval(nextSlide, 6000);
+  }
+
+  document.getElementById('next-slide').addEventListener('click', nextSlide);
+  document.getElementById('prev-slide').addEventListener('click', prevSlide);
+  resetInterval();
+
+  // Swipe support for hero
+  let touchStartX = 0;
+  document.querySelector('.hero').addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.querySelector('.hero').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) dx < 0 ? nextSlide() : prevSlide();
+  }, { passive: true });
+
+  /* ============ TESTIMONIALS CAROUSEL ============ */
+  const testitTrack = document.getElementById('testi-track');
+  const testiCards = testitTrack.querySelectorAll('.testi-card');
+  const testiDotsContainer = document.getElementById('testi-dots');
+  let testiCurrent = 0;
+  let testiPerView = 3;
+
+  function getTestiPerView() {
+    if (window.innerWidth < 640) return 1;
+    if (window.innerWidth < 900) return 2;
+    return 3;
+  }
+
+  function getMaxTestiPages() {
+    return Math.ceil(testiCards.length / testiPerView);
+  }
+
+  function buildTestiDots() {
+    testiDotsContainer.innerHTML = '';
+    const pages = getMaxTestiPages();
+    for (let i = 0; i < pages; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Page ${i + 1}`);
+      dot.addEventListener('click', () => goToTestiPage(i));
+      testiDotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateTestiDots() {
+    document.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === testiCurrent));
+  }
+
+  function goToTestiPage(page) {
+    testiPerView = getTestiPerView();
+    const pages = getMaxTestiPages();
+    testiCurrent = Math.max(0, Math.min(page, pages - 1));
+    const cardWidth = testiCards[0].offsetWidth + 24; // gap
+    testitTrack.style.transform = `translateX(-${testiCurrent * testiPerView * cardWidth}px)`;
+    updateTestiDots();
+  }
+
+  document.getElementById('testi-prev').addEventListener('click', () => { goToTestiPage(testiCurrent - 1); });
+  document.getElementById('testi-next').addEventListener('click', () => { goToTestiPage(testiCurrent + 1); });
+
+  // Update card sizes on resize
+  function updateTestiSizes() {
+    const old = testiPerView;
+    testiPerView = getTestiPerView();
+    if (old !== testiPerView) {
+      buildTestiDots();
+      testiCurrent = 0;
+      goToTestiPage(0);
+    }
+    const wrap = testitTrack.parentElement;
+    const totalGap = (testiPerView - 1) * 24;
+    const cardW = (wrap.offsetWidth - totalGap) / testiPerView;
+    testiCards.forEach(c => { c.style.flexBasis = cardW + 'px'; c.style.minWidth = cardW + 'px'; });
+    goToTestiPage(testiCurrent);
+  }
+
+  buildTestiDots();
+  updateTestiSizes();
+  window.addEventListener('resize', updateTestiSizes);
+
+  // Swipe for testimonials
+  let testitouchStartX = 0;
+  testitTrack.addEventListener('touchstart', e => { testitouchStartX = e.touches[0].clientX; }, { passive: true });
+  testitTrack.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - testitouchStartX;
+    if (Math.abs(dx) > 50) dx < 0 ? goToTestiPage(testiCurrent + 1) : goToTestiPage(testiCurrent - 1);
+  }, { passive: true });
+
+  /* ============ SEARCH ============ */
+  const searchBar = document.getElementById('search-bar');
+  const searchInput = document.getElementById('search-input');
+  document.getElementById('search-toggle').addEventListener('click', () => {
+    searchBar.classList.toggle('open');
+    if (searchBar.classList.contains('open')) { setTimeout(() => searchInput.focus(), 350); }
+  });
+  document.getElementById('search-close').addEventListener('click', () => {
+    searchBar.classList.remove('open');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      searchBar.classList.remove('open');
+      const panel = document.getElementById('list-panel');
+      if (panel.classList.contains('open')) toggleList();
+    }
+  });
+  searchInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && searchInput.value.trim()) {
+      window.open(`https://www.cherrypickindia.in/?s=${encodeURIComponent(searchInput.value.trim())}&post_type=product`, '_blank');
+    }
+  });
+
+  /* ============ MOBILE MENU ============ */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileOverlay = document.getElementById('mobile-overlay');
+
+  function toggleMobileMenu() {
+    const open = mobileMenu.classList.toggle('open');
+    mobileOverlay.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  hamburger.addEventListener('click', toggleMobileMenu);
+  document.getElementById('mobile-close').addEventListener('click', toggleMobileMenu);
+  mobileOverlay.addEventListener('click', toggleMobileMenu);
+
+  // Mobile submenu toggles
+  document.querySelectorAll('.mob-nav-link[data-target]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const target = document.getElementById(this.dataset.target);
+      target.classList.toggle('open');
+    });
+  });
+
+  /* ============ REVEAL ON SCROLL ============ */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ============ INIT ============ */
+  renderList();
+
+})();
+</script>
+
+</body>
+</html>
